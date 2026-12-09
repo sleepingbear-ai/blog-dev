@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="456" viewBox="0 0 1160 456" role="img" aria-labelledby="title desc">
+  <title id="title">Input sequence optimization: merging item and action tokens</title>
+  <desc id="desc">Comparison of input sequences. Original HSTU interleaves items and actions, turning two historical interactions and one candidate into five tokens. ULTRA-HSTU adds each item embedding and action embedding into one token, and sets the candidate action embedding to zero to prevent label leakage, cutting sequence length in half.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8 Z" fill="#64748b"/></marker>
+    <style>
+      .h{font:700 25px system-ui,-apple-system,sans-serif;fill:#0f172a}
+      .sub{font:700 18px system-ui,-apple-system,sans-serif;fill:#0f172a}
+      .tok{font:650 17px system-ui,-apple-system,sans-serif;fill:#0f172a}
+      .txt{font:15px system-ui,-apple-system,sans-serif;fill:#334155}
+      .mono{font:600 15px ui-monospace,SFMono-Regular,monospace;fill:#475569}
+      .arr{stroke:#64748b;stroke-width:2.4;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+
+  <rect width="1160" height="456" rx="20" fill="#f8fafc"/>
+  <text x="580" y="44" class="h" text-anchor="middle">Input Sequence Optimization: From Interleaved to Merged Tokens</text>
+
+  <!-- Top Panel: Original HSTU -->
+  <rect x="40" y="72" width="1080" height="135" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8"/>
+  <text x="68" y="104" class="sub">Original HSTU (interleaved items and actions)</text>
+  <text x="1090" y="104" class="mono" text-anchor="end">Length = 2L → 4× dense attention cost</text>
+
+  <g text-anchor="middle">
+    <rect x="68" y="124" width="150" height="52" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+    <text x="143" y="156" class="tok">Item A</text>
+
+    <rect x="234" y="124" width="150" height="52" rx="10" fill="#fce7f3" stroke="#db2777" stroke-width="1.8"/>
+    <text x="309" y="156" class="tok">Action: like</text>
+
+    <rect x="400" y="124" width="150" height="52" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+    <text x="475" y="156" class="tok">Item B</text>
+
+    <rect x="566" y="124" width="150" height="52" rx="10" fill="#fce7f3" stroke="#db2777" stroke-width="1.8"/>
+    <text x="641" y="156" class="tok">Action: skip</text>
+
+    <text x="752" y="156" class="sub" fill="#64748b">…</text>
+
+    <rect x="788" y="124" width="160" height="52" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+    <text x="868" y="156" class="tok">Candidate C</text>
+
+    <rect x="964" y="124" width="130" height="52" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="5 4" stroke-width="1.8"/>
+    <text x="1029" y="156" class="txt">predict action</text>
+  </g>
+
+  <!-- Down arrow -->
+  <path d="M580 207 V242" class="arr"/>
+  <rect x="430" y="212" width="300" height="24" rx="6" fill="#e0f2fe"/>
+  <text x="580" y="229" class="mono" text-anchor="middle" fill="#0369a1">Add item + action embeddings</text>
+
+  <!-- Bottom Panel: ULTRA-HSTU -->
+  <rect x="40" y="246" width="1080" height="182" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="68" y="278" class="sub">ULTRA-HSTU (one token per interaction)</text>
+  <text x="1090" y="278" class="mono" text-anchor="end" fill="#166534">Length = L (2× shorter; −32.5% train / −63.5% infer FLOPs)</text>
+
+  <g text-anchor="middle">
+    <rect x="68" y="298" width="235" height="56" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+    <text x="185" y="331" class="tok">Emb(A) + Emb(like)</text>
+
+    <rect x="330" y="298" width="235" height="56" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+    <text x="447" y="331" class="tok">Emb(B) + Emb(skip)</text>
+
+    <text x="605" y="331" class="sub" fill="#64748b">…</text>
+
+    <rect x="645" y="298" width="235" height="56" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="762" y="331" class="tok">Emb(C) + 0</text>
+
+    <path d="M880 326 H924" class="arr"/>
+    <rect x="932" y="298" width="160" height="56" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+    <text x="1012" y="323" class="tok">Predict P(like,</text>
+    <text x="1012" y="344" class="tok">complete, …)</text>
+  </g>
+
+  <text x="68" y="384" class="txt">Action embeddings combine implicit signals (watch time, completion) and explicit actions (like, share).</text>
+  <text x="68" y="408" class="txt">At candidate positions, the action embedding is set to 0 so the model predicts without seeing the label.</text>
+</svg>

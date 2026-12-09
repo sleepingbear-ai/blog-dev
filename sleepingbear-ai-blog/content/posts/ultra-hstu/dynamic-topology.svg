@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540" role="img" aria-labelledby="title desc">
+  <title id="title">Dynamic topological designs in ULTRA-HSTU: Attention Truncation and Mixture of Transducers</title>
+  <desc id="desc">Two dynamic topological designs side by side. Left: Attention Truncation processes the full user history and candidates through N1 layers, drops older positions while keeping the latest L-prime positions and candidates, and runs N2 deeper layers on the truncated sequence before multi-task prediction. Right: Mixture of Transducers processes dense consumption sequences and sparse engagement sequences with separate HSTU encoders and fuses their representations.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8 Z" fill="#64748b"/></marker>
+    <style>
+      .h{font:700 25px system-ui,-apple-system,sans-serif;fill:#0f172a}
+      .sub{font:700 19px system-ui,-apple-system,sans-serif;fill:#0f172a}
+      .lbl{font:650 16px system-ui,-apple-system,sans-serif;fill:#0f172a}
+      .txt{font:14.5px system-ui,-apple-system,sans-serif;fill:#334155}
+      .small{font:600 13.5px system-ui,-apple-system,sans-serif;fill:#475569}
+      .arr{stroke:#64748b;stroke-width:2.3;fill:none;marker-end:url(#arrow)}
+      .card{fill:#ffffff;stroke:#cbd5e1;stroke-width:1.8;rx:16}
+    </style>
+  </defs>
+
+  <rect width="1200" height="540" rx="20" fill="#f8fafc"/>
+  <text x="600" y="44" class="h" text-anchor="middle">Dynamic Topologies: Spend Deep Layers Where Signal Is Richest</text>
+
+  <!-- Left Panel: Attention Truncation -->
+  <rect x="35" y="70" width="555" height="440" class="card"/>
+  <text x="312" y="104" class="sub" text-anchor="middle">Attention Truncation (Main 18-Layer Model)</text>
+  <text x="312" y="128" class="txt" text-anchor="middle">Full history in early layers, recent segment in deeper layers</text>
+
+  <!-- Output head -->
+  <rect x="275" y="148" width="275" height="42" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="412" y="175" class="lbl" text-anchor="middle">Multi-Task Ranking Heads</text>
+  <path d="M412 222 V194" class="arr"/>
+
+  <!-- N2 layers (narrower, right-aligned over recent + candidates) -->
+  <rect x="275" y="222" width="275" height="52" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+  <text x="412" y="246" class="lbl" text-anchor="middle">N₂ Deep HSTU Layers</text>
+  <text x="412" y="266" class="small" text-anchor="middle">runs on recent L′ + candidates only</text>
+
+  <!-- Truncation zone -->
+  <path d="M412 316 V278" class="arr"/>
+  <!-- Dropped older tokens -->
+  <g opacity="0.45">
+    <rect x="75" y="316" width="44" height="32" rx="6" fill="#cbd5e1" stroke="#94a3b8" stroke-dasharray="4 3"/>
+    <rect x="129" y="316" width="44" height="32" rx="6" fill="#cbd5e1" stroke="#94a3b8" stroke-dasharray="4 3"/>
+    <rect x="183" y="316" width="44" height="32" rx="6" fill="#cbd5e1" stroke="#94a3b8" stroke-dasharray="4 3"/>
+  </g>
+  <text x="151" y="299" class="small" text-anchor="middle" fill="#64748b">dropped after N₁</text>
+  <text x="151" y="281" class="small" text-anchor="middle" fill="#64748b">(already folded in)</text>
+
+  <!-- Kept recent + candidates -->
+  <rect x="270" y="308" width="285" height="48" rx="10" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="6 4"/>
+  <rect x="282" y="316" width="44" height="32" rx="6" fill="#bfdbfe" stroke="#2563eb"/>
+  <rect x="336" y="316" width="44" height="32" rx="6" fill="#bfdbfe" stroke="#2563eb"/>
+  <rect x="390" y="316" width="44" height="32" rx="6" fill="#bfdbfe" stroke="#2563eb"/>
+  <rect x="448" y="316" width="44" height="32" rx="6" fill="#fde68a" stroke="#d97706"/>
+  <rect x="502" y="316" width="44" height="32" rx="6" fill="#fde68a" stroke="#d97706"/>
+
+  <!-- N1 layers (full width) -->
+  <path d="M312 384 V358" class="arr"/>
+  <rect x="75" y="384" width="475" height="52" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="312" y="408" class="lbl" text-anchor="middle">N₁ Early HSTU + SLA Layers</text>
+  <text x="312" y="428" class="small" text-anchor="middle">full sequence L (e.g., 16,384 events) + candidates</text>
+  <path d="M312 456 V439" class="arr"/>
+
+  <!-- Input row -->
+  <g>
+    <rect x="75" y="456" width="44" height="28" rx="6" fill="#bfdbfe" stroke="#2563eb"/>
+    <rect x="129" y="456" width="44" height="28" rx="6" fill="#bfdbfe" stroke="#2563eb"/>
+    <rect x="183" y="456" width="44" height="28" rx="6" fill="#bfdbfe" stroke="#2563eb"/>
+    <text x="255" y="476" class="lbl" text-anchor="middle" fill="#64748b">…</text>
+    <rect x="282" y="456" width="44" height="28" rx="6" fill="#bfdbfe" stroke="#2563eb"/>
+    <rect x="336" y="456" width="44" height="28" rx="6" fill="#bfdbfe" stroke="#2563eb"/>
+    <rect x="390" y="456" width="44" height="28" rx="6" fill="#bfdbfe" stroke="#2563eb"/>
+    <rect x="448" y="456" width="44" height="28" rx="6" fill="#fde68a" stroke="#d97706"/>
+    <rect x="502" y="456" width="44" height="28" rx="6" fill="#fde68a" stroke="#d97706"/>
+  </g>
+  <text x="255" y="502" class="small" text-anchor="middle">Full history L (blue)</text>
+  <text x="497" y="502" class="small" text-anchor="middle">Candidates (amber)</text>
+
+  <!-- Right Panel: Mixture of Transducers (MoT) -->
+  <rect x="610" y="70" width="555" height="440" class="card"/>
+  <text x="887" y="104" class="sub" text-anchor="middle">Mixture of Transducers (MoT)</text>
+  <text x="887" y="128" class="txt" text-anchor="middle">Decouple dense views from sparse high-value engagements</text>
+
+  <!-- Output head -->
+  <rect x="750" y="148" width="275" height="42" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="887" y="175" class="lbl" text-anchor="middle">Multi-Task Ranking Heads</text>
+  <path d="M887 222 V194" class="arr"/>
+
+  <!-- Fusion -->
+  <rect x="770" y="222" width="235" height="44" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="887" y="250" class="lbl" text-anchor="middle">Fuse Representations</text>
+
+  <!-- Two arrows into fusion -->
+  <path d="M750 318 V292 H845 V270" class="arr"/>
+  <path d="M1025 318 V292 H930 V270" class="arr"/>
+
+  <!-- Left branch: Consumption -->
+  <rect x="645" y="318" width="210" height="72" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="750" y="348" class="lbl" text-anchor="middle">Consumption HSTU</text>
+  <text x="750" y="372" class="small" text-anchor="middle">e.g., 10K C-seq</text>
+
+  <path d="M750 426 V394" class="arr"/>
+  <rect x="645" y="426" width="210" height="58" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="750" y="451" class="small" text-anchor="middle">Dense views &amp; skips</text>
+  <text x="750" y="472" class="small" text-anchor="middle">(video impressions)</text>
+
+  <!-- Right branch: Engagement -->
+  <rect x="920" y="318" width="210" height="72" rx="12" fill="#fce7f3" stroke="#db2777" stroke-width="1.8"/>
+  <text x="1025" y="348" class="lbl" text-anchor="middle">Engagement HSTU</text>
+  <text x="1025" y="372" class="small" text-anchor="middle">e.g., 3K E-seq</text>
+
+  <path d="M1025 426 V394" class="arr"/>
+  <rect x="920" y="426" width="210" height="58" rx="10" fill="#fdf2f8" stroke="#f9a8d4" stroke-width="1.5"/>
+  <text x="1025" y="451" class="small" text-anchor="middle">Sparse high-value actions</text>
+  <text x="1025" y="472" class="small" text-anchor="middle">(likes, shares, comments)</text>
+
+  <text x="887" y="502" class="small" text-anchor="middle">Both designs are compatible and can be combined in one model.</text>
+</svg>

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540" role="img" aria-labelledby="title desc">
+  <title id="title">Comparing attention patterns: Full Causal, Cross-Attention, and Semi-Local Attention</title>
+  <desc id="desc">Three attention masks side by side. Left: Vanilla HSTU full causal self-attention fills the entire lower triangle with O(L squared) cost. Center: Cross-attention such as STCA only fills the bottom candidate row with O(L) cost and no history-to-history attention. Right: ULTRA-HSTU Semi-Local Attention combines a diagonal local window of width K1 and a bottom global band of height K2, achieving O(L times (K1 plus K2)) linear cost while keeping history-to-history self-attention.</desc>
+  <defs>
+    <style>
+      .h{font:700 26px system-ui,-apple-system,sans-serif;fill:#0f172a}
+      .sub{font:700 18px system-ui,-apple-system,sans-serif;fill:#0f172a}
+      .cost{font:600 16px ui-monospace,SFMono-Regular,monospace;fill:#475569}
+      .txt{font:15px system-ui,-apple-system,sans-serif;fill:#334155}
+      .small{font:600 14px system-ui,-apple-system,sans-serif;fill:#475569}
+      .badge{font:700 14px system-ui,-apple-system,sans-serif}
+      .card{fill:#ffffff;stroke:#cbd5e1;stroke-width:1.8;rx:16}
+    </style>
+  </defs>
+
+  <rect width="1200" height="540" rx="20" fill="#f8fafc"/>
+  <text x="600" y="44" class="h" text-anchor="middle">Attention Patterns for Long User Histories</text>
+
+  <!-- Card 1: Full Causal Self-Attention (Vanilla HSTU) -->
+  <rect x="30" y="68" width="360" height="444" class="card"/>
+  <text x="210" y="102" class="sub" text-anchor="middle">1. Vanilla HSTU</text>
+  <text x="210" y="126" class="cost" text-anchor="middle">Full Causal: O(L²)</text>
+
+  <!-- Matrix 1 (200x200 at x=115, y=155) -->
+  <text x="215" y="148" class="small" text-anchor="middle">Keys (oldest → newest)</text>
+  <text x="98" y="255" class="small" text-anchor="middle" transform="rotate(-90 98 255)">Queries (oldest → newest)</text>
+  <rect x="115" y="155" width="200" height="200" rx="4" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+  <!-- Lower-left triangle -->
+  <polygon points="115,155 315,355 115,355" fill="#60a5fa"/>
+  <!-- Bottom candidate strip highlight -->
+  <rect x="115" y="335" width="200" height="20" fill="#fbbf24" opacity="0.85"/>
+  <rect x="115" y="155" width="200" height="200" rx="4" fill="none" stroke="#64748b" stroke-width="1.5"/>
+  <text x="260" y="205" class="small" text-anchor="middle" fill="#64748b">masked</text>
+  <text x="172" y="295" class="badge" text-anchor="middle" fill="#0f172a">full history</text>
+  <text x="172" y="313" class="badge" text-anchor="middle" fill="#0f172a">self-attn</text>
+
+  <text x="210" y="392" class="txt" text-anchor="middle">Every token reads all earlier tokens.</text>
+  <text x="210" y="416" class="txt" text-anchor="middle">Strong depth scaling, but quadratic</text>
+  <text x="210" y="440" class="txt" text-anchor="middle">cost breaks at 16K+ interactions.</text>
+  <rect x="75" y="460" width="270" height="32" rx="8" fill="#fee2e2" stroke="#fca5a5"/>
+  <text x="210" y="481" class="badge" text-anchor="middle" fill="#991b1b">Quadratic compute bottleneck</text>
+
+  <!-- Card 2: Target-to-History Cross-Attention (STCA) -->
+  <rect x="420" y="68" width="360" height="444" class="card"/>
+  <text x="600" y="102" class="sub" text-anchor="middle">2. Cross-Attention (e.g., STCA)</text>
+  <text x="600" y="126" class="cost" text-anchor="middle">Candidate Queries Only: O(L)</text>
+
+  <!-- Matrix 2 (200x200 at x=505, y=155) -->
+  <text x="605" y="148" class="small" text-anchor="middle">Keys (oldest → newest)</text>
+  <text x="488" y="255" class="small" text-anchor="middle" transform="rotate(-90 488 255)">Queries</text>
+  <rect x="505" y="155" width="200" height="200" rx="4" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+  <!-- Only bottom candidate row -->
+  <rect x="505" y="331" width="200" height="24" fill="#fbbf24"/>
+  <rect x="505" y="155" width="200" height="200" rx="4" fill="none" stroke="#64748b" stroke-width="1.5"/>
+  <text x="605" y="242" class="small" text-anchor="middle" fill="#64748b">no history-to-history</text>
+  <text x="605" y="262" class="small" text-anchor="middle" fill="#64748b">attention</text>
+  <text x="605" y="348" class="badge" text-anchor="middle" fill="#0f172a">candidates read history</text>
+
+  <text x="600" y="392" class="txt" text-anchor="middle">Only candidates query the history.</text>
+  <text x="600" y="416" class="txt" text-anchor="middle">Linear cost, but historical events</text>
+  <text x="600" y="440" class="txt" text-anchor="middle">never enrich one another across layers.</text>
+  <rect x="465" y="460" width="270" height="32" rx="8" fill="#fef3c7" stroke="#fcd34d"/>
+  <text x="600" y="481" class="badge" text-anchor="middle" fill="#92400e">Saturates with deeper layers</text>
+
+  <!-- Card 3: ULTRA-HSTU Semi-Local Attention (SLA) -->
+  <rect x="810" y="68" width="360" height="444" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.2" rx="16"/>
+  <text x="990" y="102" class="sub" text-anchor="middle">3. ULTRA-HSTU (SLA)</text>
+  <text x="990" y="126" class="cost" text-anchor="middle">Semi-Local: O(L · (K₁ + K₂))</text>
+
+  <!-- Matrix 3 (200x200 at x=895, y=155) -->
+  <text x="995" y="148" class="small" text-anchor="middle">Keys (oldest → newest)</text>
+  <text x="878" y="255" class="small" text-anchor="middle" transform="rotate(-90 878 255)">Queries (oldest → newest)</text>
+  <rect x="895" y="155" width="200" height="200" rx="4" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+  <!-- Local diagonal band of width K1 (60px below diagonal) -->
+  <polygon points="895,155 1095,355 1035,355 895,215" fill="#60a5fa"/>
+  <!-- Global bottom band of height K2 (44px at bottom, causally valid across all earlier keys) -->
+  <polygon points="895,311 1051,311 1095,355 895,355" fill="#fbbf24"/>
+  <!-- Divider line for clarity -->
+  <line x1="895" y1="311" x2="1051" y2="311" stroke="#b45309" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <rect x="895" y="155" width="200" height="200" rx="4" fill="none" stroke="#15803d" stroke-width="1.8"/>
+
+  <!-- Labels inside Matrix 3 -->
+  <text x="1038" y="205" class="small" text-anchor="middle" fill="#64748b">masked</text>
+  <text x="974" y="264" class="badge" text-anchor="middle" fill="#0f172a" transform="rotate(45 974 264)">K₁ local</text>
+  <text x="985" y="338" class="badge" text-anchor="middle" fill="#0f172a">K₂ global (latest)</text>
+
+  <text x="990" y="392" class="txt" text-anchor="middle">Local window K₁ builds session context.</text>
+  <text x="990" y="416" class="txt" text-anchor="middle">Global band K₂ lets latest tokens read</text>
+  <text x="990" y="440" class="txt" text-anchor="middle">the entire long-term history.</text>
+  <rect x="850" y="460" width="280" height="32" rx="8" fill="#dcfce7" stroke="#4ade80"/>
+  <text x="990" y="481" class="badge" text-anchor="middle" fill="#166534">Linear cost + deep self-attention</text>
+</svg>
